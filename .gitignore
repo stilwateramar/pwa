@@ -1,0 +1,21 @@
+# ---------------------------------------------------------------------------
+# Nothing that carries a live credential may ever enter this repository.
+# The App Engine secrets files hold the Supabase service-role key, the OpenAI
+# and OpenRouter keys and every dashboard password. They live only on the
+# deploying machine.
+# ---------------------------------------------------------------------------
+env_secrets.yaml
+env_secrets.yaml*
+*.bak
+.env
+.env.*
+!.env.example
+
+# Dependencies / build caches
+node_modules/
+.firebase/
+*.log
+
+# macOS
+.DS_Store
+.vscode/

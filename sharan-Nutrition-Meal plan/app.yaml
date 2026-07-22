@@ -1,0 +1,21 @@
+# App Engine Standard — SHARAN plant-based meal-plan app.
+# Deploy:  gcloud app deploy --project stilwater01
+#
+# Same pattern as the main Stilwater backend: all env vars (incl. secrets) live
+# in env_secrets.yaml (gitignored), merged in via `includes`.
+#
+# IMPORTANT: `service: sharanji` deploys this as a SEPARATE service so it does NOT
+# overwrite the main backend (`default`), Soni Ji (`soniji`) or Vegan (`veganji`).
+# Its URL:
+#   https://sharanji-dot-stilwater01.appspot.com
+
+service: sharanji
+runtime: nodejs22
+instance_class: F1
+
+automatic_scaling:
+  min_instances: 0      # scale to zero = free when idle (cold start on first hit)
+  max_instances: 2
+
+includes:
+  - env_secrets.yaml

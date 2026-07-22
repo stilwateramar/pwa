@@ -1,0 +1,19 @@
+{
+  "name": "sharan-meal-ai",
+  "version": "0.1.0",
+  "description": "SHARAN plant-based meal-planning portal — Aria chat, vegan meal generation, recipes, journal.",
+  "type": "module",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.71.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  }
+}
