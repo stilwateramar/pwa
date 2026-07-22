@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Sonam Jaiswal — Health Portal</title>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#9c6f52" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Sonam Jaiswal" />
+  <link rel="apple-touch-icon" href="/icon-192.png" />
+  <link rel="icon" type="image/png" href="/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <a href="/dashboard.html" class="dash-fab" title="Owner dashboard" aria-label="Owner dashboard">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="11" width="3" height="6"/><rect x="12" y="7" width="3" height="10"/><rect x="17" y="13" width="3" height="4"/></svg>
+  </a>
+  <style>
+    .dash-fab{position:fixed;top:14px;right:16px;z-index:100000;width:40px;height:40px;border-radius:12px;
+      display:flex;align-items:center;justify-content:center;background:#9c6f52;color:#fff;
+      box-shadow:0 6px 18px rgba(0,0,0,.18);text-decoration:none;transition:transform .12s,opacity .12s;}
+    .dash-fab:hover{transform:translateY(-1px);opacity:.92;}
+  </style>
+  <div class="app">
+    <!-- Header -->
+    <header class="topbar">
+      <button class="pill ghost" id="backBtn" aria-label="Back" data-i18n="nav.back">&larr; Back</button>
+      <h1 class="brand">Sonam Jaiswal</h1>
+    </header>
+
+    <!-- Tabs -->
+    <nav class="tabs" role="tablist">
+      <button class="tab" data-tab="aria" role="tab" data-i18n="tab.ask">Ask a question</button>
+      <button class="tab" data-tab="plan" role="tab" data-i18n="tab.plan">Meal Plan</button>
+      <button class="tab" data-tab="recipes" role="tab" data-i18n="tab.recipes">Recipes</button>
+      <button class="tab" data-tab="journal" role="tab" data-i18n="tab.journal">Journal</button>
+      <button class="tab" data-tab="book" role="tab" data-i18n="tab.book" hidden>Appointment</button>
+      <button class="tab" data-tab="reminder" role="tab">Reminder</button>
+    </nav>
+
+    <main class="content">
+      <!-- ============ HOME ============ -->
+      <section class="panel home" data-panel="home">
+        <div class="home-head">
+          <h2 class="display xl" data-i18n="home.title">Welcome to Sonam Ji&rsquo;s Health Portal</h2>
+        </div>
+
+        <div class="home-cards">
+          <button class="home-card" data-goto="aria">
+            <span class="hc-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            </span>
+            <h3 class="display" data-i18n="home.ask.title">Ask a question</h3>
+            <p data-i18n="home.ask.desc">Stay on track with quick answers to your diet and nutrition questions.</p>
+            <span class="hc-cta" data-i18n="home.ask.cta">Start chatting &rarr;</span>
+          </button>
+
+          <button class="home-card" data-goto="plan">
+            <span class="hc-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </span>
+            <h3 class="display" data-i18n="home.plan.title">Meal Plan</h3>
+            <p data-i18n="home.plan.desc">Follow Sonam Ji&rsquo;s weekly plan, or generate a fresh daily one from her regimen.</p>
+            <span class="hc-cta" data-i18n="home.plan.cta">View today&rsquo;s meals &rarr;</span>
+          </button>
+
+          <button class="home-card" data-goto="recipes">
+            <span class="hc-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h0a2 2 0 0 0 2-2V2"/><path d="M5 2v20"/><path d="M17 2c-1.7 0-3 1.8-3 4v6h3"/><path d="M17 2v20"/></svg>
+            </span>
+            <h3 class="display" data-i18n="home.recipes.title">Recipes</h3>
+            <p data-i18n="home.recipes.desc">Search cook-along recipes that fit Sonam Ji&rsquo;s diet regimen, with step-by-step guides.</p>
+            <span class="hc-cta" data-i18n="home.recipes.cta">Find a recipe &rarr;</span>
+          </button>
+
+          <button class="home-card" data-goto="journal">
+            <span class="hc-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            </span>
+            <h3 class="display" data-i18n="home.journal.title">Journal</h3>
+            <p data-i18n="home.journal.desc">Log what you eat, how you moved, slept and feel — a simple daily record on Sonam Ji&rsquo;s plan.</p>
+            <span class="hc-cta" data-i18n="home.journal.cta">Start journaling &rarr;</span>
+          </button>
+
+          <button class="home-card" data-goto="book" hidden>
+            <span class="hc-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><path d="M9 16l2 2 4-4"/></svg>
+            </span>
+            <h3 class="display" data-i18n="home.book.title">Book Appointment</h3>
+            <p data-i18n="home.book.desc">Pick a day and time to talk one-on-one with Sonam Ji about your plan, progress or questions.</p>
+            <span class="hc-cta" data-i18n="home.book.cta">See available times &rarr;</span>
+          </button>
+
+          <button class="home-card" data-goto="reminder">
+            <span class="hc-ico">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            </span>
+            <h3 class="display">Reminder</h3>
+            <p>Get a WhatsApp nudge to take your meals, water or medicine on time.</p>
+            <span class="hc-cta">Set a reminder &rarr;</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- ============ ARIA CHAT ============ -->
+      <section class="panel" data-panel="aria" hidden>
+        <div class="card chat-card">
+          <div class="chat-head">
+            <h2 class="display" data-i18n="chat.title">Ask a question</h2>
+            <p class="sub" data-i18n="chat.sub">Ask questions about the diet and nutrition plan Sonam Ji has set for you. For meals, open the Meal Plan tab.</p>
+          </div>
+          <div class="chat-log" id="chatLog"></div>
+          <div class="chat-input">
+            <input id="chatInput" type="text" data-i18n-ph="chat.placeholder" placeholder="e.g. What's my meal plan for today?" autocomplete="off" />
+            <button class="btn primary" id="chatSend" data-i18n="chat.send">Send</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ MEAL PLAN ============ -->
+      <section class="panel" data-panel="plan" hidden>
+        <div class="plan-head">
+          <span class="badge" data-i18n="plan.badge">Following Sonam Ji&rsquo;s weekly plan</span>
+          <h2 class="display xl" data-i18n="plan.title">Today&rsquo;s meals</h2>
+          <p class="sub" id="planSub">From Sonam Ji&rsquo;s weekly plan.</p>
+        </div>
+
+        <div class="lang-row">
+          <svg class="lang-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7"/><path d="M9 3c0 6-2.5 9-6 11"/><path d="M5 9c0 3 3.5 5 7 6"/><path d="M13 20l4-9 4 9"/><path d="M14.5 17h5"/></svg>
+          <span data-i18n="lang.label">Language</span>
+          <select class="lang-select js-lang" aria-label="Language">
+            <option value="en">English</option>
+            <option value="hi">Hindi</option>
+            <option value="ta">Tamil</option>
+            <option value="te">Telugu</option>
+            <option value="mr">Marathi</option>
+            <option value="pa">Punjabi</option>
+            <option value="gu">Gujarati</option>
+          </select>
+        </div>
+
+        <div class="plan-controls">
+          <div class="day-select">
+            <label for="daySelect" data-i18n="plan.viewing">Viewing</label>
+            <select id="daySelect"></select>
+          </div>
+          <div class="plan-gen">
+            <span class="plan-gen-hint" data-i18n="plan.genHint">Prefer something else today?</span>
+            <button class="btn dark" id="generateBtn" data-i18n="plan.generate">Generate a different plan</button>
+          </div>
+        </div>
+
+        <div class="meal-list" id="mealList"></div>
+      </section>
+
+      <!-- ============ RECIPES ============ -->
+      <section class="panel" data-panel="recipes" hidden>
+        <div class="plan-head">
+          <span class="badge" data-i18n="recipes.badge">Recipes</span>
+          <h2 class="display xl" data-i18n="recipes.title">Find a recipe</h2>
+          <p class="sub" data-i18n="recipes.sub">Search any dish, or upload a photo of the ingredients you have and we&rsquo;ll suggest recipes. You can also tap a meal in your plan.</p>
+        </div>
+
+        <div class="lang-row">
+          <svg class="lang-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7"/><path d="M9 3c0 6-2.5 9-6 11"/><path d="M5 9c0 3 3.5 5 7 6"/><path d="M13 20l4-9 4 9"/><path d="M14.5 17h5"/></svg>
+          <span data-i18n="recipes.videosIn">Recipe videos in</span>
+          <select class="lang-select js-lang" aria-label="Language">
+            <option value="en">English</option>
+            <option value="hi">Hindi</option>
+            <option value="ta">Tamil</option>
+            <option value="te">Telugu</option>
+            <option value="mr">Marathi</option>
+            <option value="pa">Punjabi</option>
+            <option value="gu">Gujarati</option>
+          </select>
+        </div>
+
+        <div class="searchbar">
+          <input id="recipeSearch" type="text" data-i18n-ph="recipes.placeholder" placeholder="Search any dish — e.g. moong dal chilla" autocomplete="off" />
+          <button class="btn dark" id="recipeFind" data-i18n="recipes.find">Find</button>
+        </div>
+
+        <div class="or-divider"><span data-i18n="recipes.or">OR</span></div>
+
+        <button class="upload-box" id="ingredientUpload" type="button">
+          <span class="upload-ico">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+          </span>
+          <span class="upload-text">
+            <span class="upload-title" data-i18n="recipes.upload.title">Upload a photo of your ingredients</span>
+            <span class="upload-sub" data-i18n="recipes.upload.sub">We&rsquo;ll suggest recipes you can make with what you have.</span>
+          </span>
+        </button>
+        <input type="file" id="ingredientFile" accept="image/*" hidden />
+        <div class="ing-results" id="imageResults"></div>
+
+        <div class="searchbar ing-textbar">
+          <input id="ingredientText" type="text" data-i18n-ph="recipes.ingText.ph" placeholder="Or type the ingredients you have — e.g. tomato, onion, paneer" autocomplete="off" />
+          <button class="btn dark" id="ingredientTextBtn" data-i18n="recipes.ingText.btn">Suggest recipes</button>
+        </div>
+        <div class="ing-results" id="textResults"></div>
+
+        <div id="recipeArea" class="recipe-area">
+          <p class="empty" data-i18n="recipes.empty">Search a dish, upload your ingredients, or open a meal from your plan.</p>
+        </div>
+      </section>
+
+      <!-- ============ JOURNAL ============ -->
+      <section class="panel" data-panel="journal" hidden>
+        <div class="plan-head">
+          <span class="badge" data-i18n="journal.badge">Daily journal</span>
+          <h2 class="display xl" data-i18n="journal.title">Journal your day</h2>
+          <p class="sub" data-i18n="journal.sub">Log what you ate, how you moved, how you slept, how you feel, and what you&rsquo;re grateful for — a simple running record for you and Sonam Ji.</p>
+        </div>
+
+        <div class="journal-cats" id="journalCats"></div>
+
+        <div class="journal-log" id="journalLog"></div>
+
+        <div class="journal-composer">
+          <div class="jc-label" id="journalCatLabel">FOOD</div>
+          <textarea id="journalText" rows="2" placeholder="What did you eat?"></textarea>
+          <div class="jc-actions">
+            <div class="jc-left">
+              <button class="jc-btn" id="journalPhoto" type="button">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+                <span id="journalPhotoLabel">Add photo</span>
+              </button>
+              <button class="jc-btn" id="journalRecord" type="button" style="touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/></svg>
+                <span data-i18n="journal.record">Record</span>
+              </button>
+            </div>
+            <button class="btn dark" id="journalSend" data-i18n="journal.save">Save entry</button>
+          </div>
+          <input type="file" id="journalPhotoFile" accept="image/*" hidden />
+        </div>
+      </section>
+
+      <!-- ============ BOOK APPOINTMENT ============ -->
+      <section class="panel" data-panel="book" hidden>
+        <div class="card hero">
+          <span class="badge" data-i18n="book.badge">Consultation</span>
+          <h2 class="display xl" data-i18n="book.title">Book your appointment</h2>
+          <p class="sub" data-i18n="book.sub">Choose a day and time to talk one-on-one with Sonam Ji about your plan, progress or questions.</p>
+          <div class="hero-art" aria-hidden="true"><div class="bowl"></div></div>
+        </div>
+
+        <div id="bookArea"></div>
+      </section>
+
+      <!-- ============ REMINDER ============ -->
+      <section class="panel" data-panel="reminder" hidden>
+        <div class="plan-head">
+          <span class="badge">Reminders</span>
+          <h2 class="display xl">Set a reminder</h2>
+          <p class="sub">Get a WhatsApp nudge to stay on track — take your meals, water or medicine on time.</p>
+        </div>
+
+        <div id="reminderArea"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============ RECIPE POPUP ============ -->
+  <div class="modal-backdrop" id="modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-head">
+        <h3 id="modalTitle" class="display" data-i18n="modal.recipeTitle">Recipe</h3>
+        <button class="pill ghost" id="modalClose" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-foot">
+        <button class="btn primary" id="downloadTxt" data-i18n="modal.download">📄 Download as text</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Install banner (shown when installable) -->
+  <div class="install-bar" id="installBar" hidden>
+    <span class="install-txt" id="installTxt">Install Sonam Jaiswal for a full-screen app experience.</span>
+    <div class="install-actions">
+      <button class="install-btn" id="installBtn">Install</button>
+      <button class="install-x" id="installDismiss" aria-label="Dismiss">✕</button>
+    </div>
+  </div>
+
+  <script src="/i18n.js"></script>
+  <script src="/app.js"></script>
+  <script>window.PORTAL_SITE = 'sonam';</script>
+  <script src="/gate.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').then((reg) => {
+          reg.update(); // check for a new version right away
+          setInterval(() => reg.update(), 60 * 60 * 1000); // and hourly while open
+          document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') reg.update(); // and on refocus
+          });
+        }).catch(() => {});
+
+        // When a new service worker takes control, reload once to show the update.
+        // Guarded to updates only (a controller already exists), never first install.
+        if (navigator.serviceWorker.controller) {
+          let refreshing = false;
+          navigator.serviceWorker.addEventListener('controllerchange', () => {
+            if (refreshing) return;
+            refreshing = true;
+            window.location.reload();
+          });
+        }
+      });
+    }
+  </script>
+</body>
+</html>

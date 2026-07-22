@@ -1,0 +1,20 @@
+# App Engine Standard — Soni Ji meal-plan app (Nourish).
+# Deploy:  gcloud app deploy --project stilwater01
+#
+# Same pattern as the main Stilwater backend: all env vars (incl. secrets) live
+# in env_secrets.yaml (gitignored), merged in via `includes`.
+#
+# IMPORTANT: `service: sonamji` deploys this as a SEPARATE service so it does NOT
+# overwrite your main backend (the `default` service). It gets its own URL:
+#   https://sonamji-dot-stilwater01.appspot.com
+
+service: sonamji
+runtime: nodejs22
+instance_class: F1
+
+automatic_scaling:
+  min_instances: 0      # scale to zero = free when idle (cold start on first hit)
+  max_instances: 2
+
+includes:
+  - env_secrets.yaml

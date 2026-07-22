@@ -1,0 +1,7 @@
+# App Engine request routing.
+# Routes ONLY sonikumari.stilwaterhealth.com to the `soniji` service (this app).
+# Everything else — api.stilwater.health, *.appspot.com, your main backend —
+# falls through to the `default` service, completely UNCHANGED.
+dispatch:
+  - url: "sonikumari.stilwaterhealth.com/*"
+    service: soniji
