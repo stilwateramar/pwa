@@ -1,0 +1,20 @@
+# App Engine Standard — shared nutrition portal backend (Supabase-backed).
+# Deploy:  gcloud app deploy --project stilwater01
+#
+# Secrets (Supabase URL + service-role key) live in env_secrets.yaml (gitignored),
+# merged in via `includes` — same pattern as the other backends.
+#
+# `service: portal` is a SEPARATE App Engine service, so it does NOT touch the
+# main backend (`default`), the Soni Ji app (`soniji`), or the vegan app
+# (`veganji`). Its URL: https://portal-dot-stilwater01.appspot.com
+
+service: portal
+runtime: nodejs22
+instance_class: F1
+
+automatic_scaling:
+  min_instances: 0      # scale to zero = free when idle
+  max_instances: 2
+
+includes:
+  - env_secrets.yaml

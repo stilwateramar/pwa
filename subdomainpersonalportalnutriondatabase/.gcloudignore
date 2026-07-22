@@ -1,0 +1,8 @@
+# Files NOT uploaded to App Engine. Note: env_secrets.yaml is intentionally
+# NOT listed here, so it IS uploaded (App Engine needs it at deploy time).
+.gcloudignore
+.git
+.gitignore
+.env
+.env.*
+node_modules/
