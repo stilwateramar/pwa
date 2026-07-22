@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: stilwater-meal-ai
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: ANTHROPIC_MODEL
+        value: anthropic/claude-opus-4.8
+      - key: YOUTUBE_API_KEY
+        sync: false

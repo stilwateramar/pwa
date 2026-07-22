@@ -1,0 +1,30 @@
+# Firebase App Hosting config.
+# Builds this repo from GitHub, runs `npm start` (node server.js), and serves it
+# on Cloud Run. The app listens on process.env.PORT — App Hosting sets it to 8080.
+
+runConfig:
+  minInstances: 0        # scale to zero when idle (cheapest)
+  maxInstances: 2        # bump later if you get real traffic
+  cpu: 1
+  memoryMiB: 512
+  concurrency: 80
+
+env:
+  # Non-secret model choice — safe as a plain value.
+  - variable: ANTHROPIC_MODEL
+    value: anthropic/claude-opus-4.8
+    availability:
+      - RUNTIME
+
+  # Secrets — stored in Google Secret Manager, NOT in this file or the repo.
+  # Create them once with:  firebase apphosting:secrets:set openrouter-api-key
+  - variable: OPENROUTER_API_KEY
+    secret: openrouter-api-key
+    availability:
+      - RUNTIME
+
+  # Optional — only if you enable the real YouTube Data API (scraping works without it).
+  - variable: YOUTUBE_API_KEY
+    secret: youtube-api-key
+    availability:
+      - RUNTIME

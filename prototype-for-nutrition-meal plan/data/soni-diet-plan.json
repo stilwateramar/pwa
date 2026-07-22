@@ -1,0 +1,30 @@
+{
+  "title": "Diet 2025",
+  "coach": "Soni Ji",
+  "note": "Verbatim from Soni Ji's weekly diet sheet. Spelling is preserved as-is; this is the source of truth for all meal generation. Empty per-day slots fall back to generalGuidance.",
+  "slots": [
+    { "key": "breakfast", "label": "Breakfast", "time": "8-10 AM" },
+    { "key": "snack1", "label": "Snack", "time": "11 AM" },
+    { "key": "lunch", "label": "Lunch", "time": "12-2 pm" },
+    { "key": "snack2", "label": "Snack", "time": "4-5:30 PM" },
+    { "key": "dinner", "label": "Dinner", "time": "6-7:30 PM" },
+    { "key": "beforeBed", "label": "Before Bed", "time": "30 mins before bed" }
+  ],
+  "generalGuidance": {
+    "breakfast": "After wakeup 1-2 glasses of warm water or detox water (Over night soacked Indian Seeds). Over night soaked Dry fruits after sometime.",
+    "snack1": "one fruit/coconut water/juice",
+    "lunch": "Half main meal like roti, dosa, idli etc, double sidedish or anything home made",
+    "snack2": "Fruit/Dry fruits/Channa/Salad/ Tea/coffee etc",
+    "dinner": "Half main meal like roti, dosa etc double sidedish or anything home made",
+    "beforeBed": "Skimmed milk (If needed)"
+  },
+  "days": {
+    "Monday":    { "morningRitual": "Methi seeds water",          "breakfast": "Only fruits/Poha",                          "lunch": "Brown Rice/Without stratch Rice+dal+veg+salad",    "dinner": "Panner Salad" },
+    "Tuesday":   { "morningRitual": "Jeera Water",                 "breakfast": "Only Vegitables/Upma",                      "lunch": "Brown Rice/Without stratch Rice+sambar+veg+salad", "dinner": "Sprouts salad" },
+    "Wednesday": { "morningRitual": "Fenugreek seeds",             "breakfast": "Only dry fruits sald/Idli/Paneer sandwich", "lunch": "Brown Rice/Without stratch Rice+dal+veg+salad",    "dinner": "Cheakpeas salad" },
+    "Thursday":  { "morningRitual": "Cinnamon water",              "breakfast": "Oats /Veg. Dalia/smoothies",               "lunch": "Brown Rice/Without stratch Rice+sambar+veg+salad", "dinner": "Black channa Salad" },
+    "Friday":    { "morningRitual": "Ginger- lemon hot water",     "breakfast": "Fruit Smooties/Dosa",                       "lunch": "Brown Rice/Without stratch Rice+dal+veg+salad",    "dinner": "Moong dal dosa" },
+    "Saturday":  { "morningRitual": "Raw Turmeric boiled water",   "breakfast": "Your Fav. Breakfast",                       "lunch": "Brown Rice/Without stratch Rice+sambar+veg+salad", "dinner": "Vegitable dosa" },
+    "Sunday":    { "morningRitual": "1L warm water",               "breakfast": "Skip Breakfast directly Brunch after 12PM", "lunch": "Cheat meal",                                       "dinner": "Toasted vegitables" }
+  }
+}
