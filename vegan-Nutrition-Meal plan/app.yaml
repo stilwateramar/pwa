@@ -1,0 +1,20 @@
+# App Engine Standard — Stilwater vegan meal-plan app (Nourish Vegan).
+# Deploy:  gcloud app deploy --project stilwater01
+#
+# Same pattern as the main Stilwater backend: all env vars (incl. secrets) live
+# in env_secrets.yaml (gitignored), merged in via `includes`.
+#
+# IMPORTANT: `service: veganji` deploys this as a SEPARATE service so it does NOT
+# overwrite the main backend (`default`) or the Soni Ji app (`soniji`). Its URL:
+#   https://veganji-dot-stilwater01.appspot.com
+
+service: veganji
+runtime: nodejs22
+instance_class: F1
+
+automatic_scaling:
+  min_instances: 0      # scale to zero = free when idle (cold start on first hit)
+  max_instances: 2
+
+includes:
+  - env_secrets.yaml
